@@ -3,17 +3,20 @@
 Vienkārša Python programma filmu un datorspēļu pierakstīšanai.
 
 ## Autors un variants
-- **Autors:** TODO (ieraksti savu vārdu, uzvārdu un klasi)
-- **Izvēlētais variants:** TODO (A - rich / B - tkinter)
+- **Autors:** Andris Artūrs Lipša 11.B
+- **Izvēlētais variants: B
 
 ## Plānotie uzlabojumi
-- TODO: pievieno savas 2–3 plānotās funkcijas.
+- 1) Vērtējumi nevar būt ārpus 1-10 robežām
+  2) 
 
 ## Kā palaist?
-TODO: pievieno īsu lietotāja ceļvedi.
-
+1. Atver VSC
+2. Izveido jaunu .py failu
+3. Ielīme kodu
+4. Spied Run un tad Run without debugging
+5. 
 ## MI rīku izmantošana
-TODO: norādi, kam izmantoji MI rīkus projekta gaitā.
 
 ## Licence
 Nav norādīta.
