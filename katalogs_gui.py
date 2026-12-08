@@ -1,5 +1,6 @@
 # Filmu un spēļu katalogs v0.1 (B variants - Tkinter)
 import tkinter as tk
+from tkinter import messagebox
 
 katalogs = [
     {"nosaukums": "Interstellar", "tips": "Filma", "zanrs": "Sci-Fi", "vertejums": 9, "statuss": "Pabeigts"},
@@ -15,11 +16,25 @@ def atjaunot_sarakstu():
         saraksta_logs.insert(tk.END, teksts)
 
 def pievienot_ierakstu():
-    n = ievade_nosaukums.get()
-    t = ievade_tips.get()
-    z = ievade_zanrs.get()
-    v = int(ievade_vertejums.get())
-    s = ievade_statuss.get()
+    n = ievade_nosaukums.get().strip()
+    t = ievade_tips.get().strip()
+    z = ievade_zanrs.get().strip()
+    v_teksts = ievade_vertejums.get().strip()
+    s = ievade_statuss.get().strip()
+
+    if not n or not t or not z or not v_teksts or not s:
+        messagebox.showwarning("Brīdinājums", "Lūdzu, aizpildi visus laukus!")
+        return
+
+    try:
+        v = int(v_teksts)
+    except ValueError:
+        messagebox.showwarning("Brīdinājums", "Vērtējumam jābūt veselam skaitlim (0–10)!")
+        return
+
+    if v < 0 or v > 10:
+        messagebox.showwarning("Brīdinājums", "Vērtējumam jābūt robežās no 0 līdz 10!")
+        return
 
     katalogs.append({
         "nosaukums": n,
