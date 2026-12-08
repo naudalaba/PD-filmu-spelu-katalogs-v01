@@ -1,4 +1,4 @@
-# Filmu un spēļu katalogs (v0.1)
+# Filmu un spēļu katalogs (v0.2)
 
 Vienkārša Python programma filmu un datorspēļu pierakstīšanai un vērtēšanai, izmantojot Tkinter grafisko saskarni.
 
@@ -7,8 +7,8 @@ Vienkārša Python programma filmu un datorspēļu pierakstīšanai un vērtēš
 - **Izvēlētais variants:** B
 
 ## Plānotie uzlabojumi
-1. Pievienot ievades datu pārbaudi (vērtējumi tikai 0–10 robežās un brīdinājums par tukšiem laukiem).
-2. Attēlot sarakstā arī žanru un statusu, kā arī pievienot iespēju dzēst izvēlēto ierakstu.
+1. Pievienot ievades datu pārbaudi (vērtējumi tikai 0–10 robežās un brīdinājums par tukšiem laukiem). GATAVS
+2. Attēlot sarakstā arī žanru un statusu, kā arī pievienot iespēju dzēst izvēlēto ierakstu. TOPOŠS
 
 ## Kā palaist?
 1. Lejupielādē repozitoriju un atver mapi programmā Visual Studio Code (VSC).
