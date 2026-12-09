@@ -1,4 +1,4 @@
-# Filmu un spēļu katalogs v0.6 (B variants - Tkinter)
+# Filmu un spēļu katalogs v1.0 (B variants - Tkinter)
 import tkinter as tk
 from tkinter import messagebox, simpledialog
 import random
@@ -146,7 +146,7 @@ def ieteikt_ierakstu():
     )
 
 logs = tk.Tk()
-logs.title("Filmu un spēļu katalogs v0.6")
+logs.title("Filmu un spēļu katalogs v1.0")
 logs.geometry("450x740")
 
 tk.Label(logs, text="Mans katalogs").pack()
