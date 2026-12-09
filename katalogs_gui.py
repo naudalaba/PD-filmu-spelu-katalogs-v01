@@ -1,6 +1,7 @@
-# Filmu un spēļu katalogs v0.3 (B variants - Tkinter)
+# Filmu un spēļu katalogs v0.4 (B variants - Tkinter)
 import tkinter as tk
 from tkinter import messagebox
+import random
 
 katalogs = [
     {"nosaukums": "Interstellar", "tips": "Filma", "zanrs": "Sci-Fi", "vertejums": 9, "statuss": "Pabeigts"},
@@ -53,9 +54,25 @@ def pievienot_ierakstu():
     ievade_statuss.set("Pabeigts")
     atjaunot_sarakstu()
 
+def ieteikt_ierakstu():
+    planotie = []
+    for ieraksts in katalogs:
+        if ieraksts["statuss"] == "Plānots":
+            planotie.append(ieraksts)
+
+    if len(planotie) == 0:
+        messagebox.showinfo("Ieteikums", "Katalogā nav neviena plānota ieraksta!")
+        return
+
+    izveletais = random.choice(planotie)
+    messagebox.showinfo(
+        "Ko skatīties / spēlēt šovakar?",
+        f"Iesaku: {izveletais['nosaukums']} ({izveletais['tips']}, {izveletais['zanrs']})"
+    )
+
 logs = tk.Tk()
-logs.title("Filmu un spēļu katalogs v0.3")
-logs.geometry("450x500")
+logs.title("Filmu un spēļu katalogs v0.4")
+logs.geometry("450x540")
 
 tk.Label(logs, text="Mans katalogs").pack()
 
@@ -84,6 +101,7 @@ ievade_statuss = tk.StringVar(value="Pabeigts")
 tk.OptionMenu(logs, ievade_statuss, "Pabeigts", "Plānots").pack()
 
 tk.Button(logs, text="Pievienot", command=pievienot_ierakstu).pack(pady=10)
+tk.Button(logs, text="Ko skatīties / spēlēt šovakar?", command=ieteikt_ierakstu).pack(pady=5)
 
 atjaunot_sarakstu()
 logs.mainloop()
