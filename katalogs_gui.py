@@ -1,4 +1,4 @@
-# Filmu un spēļu katalogs v0.1 (B variants - Tkinter)
+# Filmu un spēļu katalogs v0.3 (B variants - Tkinter)
 import tkinter as tk
 from tkinter import messagebox
 
@@ -17,23 +17,25 @@ def atjaunot_sarakstu():
 
 def pievienot_ierakstu():
     n = ievade_nosaukums.get().strip()
-    t = ievade_tips.get().strip()
+    t = ievade_tips.get()
     z = ievade_zanrs.get().strip()
     v_teksts = ievade_vertejums.get().strip()
-    s = ievade_statuss.get().strip()
+    s = ievade_statuss.get()
 
-    if not n or not t or not z or not v_teksts or not s:
-        messagebox.showwarning("Brīdinājums", "Lūdzu, aizpildi visus laukus!")
+    # 1. Tukšu teksta lauku pārbaude
+    if n == "" or z == "" or v_teksts == "":
+        messagebox.showerror("Kļūda", "Nosaukums, žanrs un vērtējums nedrīkst būt tukši!")
         return
 
+    # 2. Vērtējuma tipa un robežu pārbaude
     try:
         v = int(v_teksts)
     except ValueError:
-        messagebox.showwarning("Brīdinājums", "Vērtējumam jābūt veselam skaitlim (0–10)!")
+        messagebox.showerror("Kļūda", "Vērtējumam jābūt veselam skaitlim (0–10)!")
         return
 
-    if v < 0 or v > 10:
-        messagebox.showwarning("Brīdinājums", "Vērtējumam jābūt robežās no 0 līdz 10!")
+    if not (0 <= v <= 10):
+        messagebox.showerror("Kļūda", "Vērtējumam jābūt robežās no 0 līdz 10!")
         return
 
     katalogs.append({
@@ -45,14 +47,14 @@ def pievienot_ierakstu():
     })
 
     ievade_nosaukums.delete(0, tk.END)
-    ievade_tips.delete(0, tk.END)
+    ievade_tips.set("Filma")
     ievade_zanrs.delete(0, tk.END)
     ievade_vertejums.delete(0, tk.END)
-    ievade_statuss.delete(0, tk.END)
+    ievade_statuss.set("Pabeigts")
     atjaunot_sarakstu()
 
 logs = tk.Tk()
-logs.title("Filmu un spēļu katalogs v0.1")
+logs.title("Filmu un spēļu katalogs v0.3")
 logs.geometry("450x500")
 
 tk.Label(logs, text="Mans katalogs").pack()
@@ -64,9 +66,10 @@ tk.Label(logs, text="Nosaukums:").pack()
 ievade_nosaukums = tk.Entry(logs)
 ievade_nosaukums.pack()
 
+# 3. Atļautās vērtības (OptionMenu B variantam)
 tk.Label(logs, text="Tips (Filma/Spēle):").pack()
-ievade_tips = tk.Entry(logs)
-ievade_tips.pack()
+ievade_tips = tk.StringVar(value="Filma")
+tk.OptionMenu(logs, ievade_tips, "Filma", "Spēle").pack()
 
 tk.Label(logs, text="Žanrs:").pack()
 ievade_zanrs = tk.Entry(logs)
@@ -77,8 +80,8 @@ ievade_vertejums = tk.Entry(logs)
 ievade_vertejums.pack()
 
 tk.Label(logs, text="Statuss (Pabeigts/Plānots):").pack()
-ievade_statuss = tk.Entry(logs)
-ievade_statuss.pack()
+ievade_statuss = tk.StringVar(value="Pabeigts")
+tk.OptionMenu(logs, ievade_statuss, "Pabeigts", "Plānots").pack()
 
 tk.Button(logs, text="Pievienot", command=pievienot_ierakstu).pack(pady=10)
 
