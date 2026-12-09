@@ -1,4 +1,4 @@
-# Filmu un spēļu katalogs v0.4 (B variants - Tkinter)
+# Filmu un spēļu katalogs v0.5 (B variants - Tkinter)
 import tkinter as tk
 from tkinter import messagebox
 import random
@@ -12,9 +12,26 @@ katalogs = [
 
 def atjaunot_sarakstu():
     saraksta_logs.delete(0, tk.END)
+    izveletais_tips = filtra_tips.get()
+    mekletais_teksts = ievade_meklesana.get().strip().lower()
+    atrasti = 0
+
     for ieraksts in katalogs:
+        if izveletais_tips == "Tikai filmas" and ieraksts["tips"] != "Filma":
+            continue
+        if izveletais_tips == "Tikai spēles" and ieraksts["tips"] != "Spēle":
+            continue
+
+        if mekletais_teksts != "":
+            if not (mekletais_teksts in ieraksts["nosaukums"].lower() or mekletais_teksts in ieraksts["zanrs"].lower()):
+                continue
+
         teksts = f"{ieraksts['nosaukums']} ({ieraksts['tips']}) - {ieraksts['vertejums']}/10"
         saraksta_logs.insert(tk.END, teksts)
+        atrasti += 1
+
+    if atrasti == 0:
+        saraksta_logs.insert(tk.END, "Nekas netika atrasts")
 
 def pievienot_ierakstu():
     n = ievade_nosaukums.get().strip()
@@ -71,13 +88,24 @@ def ieteikt_ierakstu():
     )
 
 logs = tk.Tk()
-logs.title("Filmu un spēļu katalogs v0.4")
-logs.geometry("450x540")
+logs.title("Filmu un spēļu katalogs v0.5")
+logs.geometry("450x670")
 
 tk.Label(logs, text="Mans katalogs").pack()
 
 saraksta_logs = tk.Listbox(logs, width=55, height=10)
 saraksta_logs.pack(pady=5)
+
+# Meklēšana un filtrēšana
+tk.Label(logs, text="Filtrēt pēc tipa:").pack()
+filtra_tips = tk.StringVar(value="Visi")
+tk.OptionMenu(logs, filtra_tips, "Visi", "Tikai filmas", "Tikai spēles").pack()
+
+tk.Label(logs, text="Meklēt pēc nosaukuma vai žanra:").pack()
+ievade_meklesana = tk.Entry(logs)
+ievade_meklesana.pack()
+
+tk.Button(logs, text="Meklēt / Filtrēt", command=atjaunot_sarakstu).pack(pady=5)
 
 tk.Label(logs, text="Nosaukums:").pack()
 ievade_nosaukums = tk.Entry(logs)
