@@ -1,4 +1,4 @@
-# Filmu un spēļu katalogs v1.0 (B variants - Tkinter)
+# Filmu un spēļu katalogs v1.1 (B variants - Tkinter)
 import tkinter as tk
 from tkinter import messagebox, simpledialog
 import random
@@ -145,52 +145,69 @@ def ieteikt_ierakstu():
         f"Iesaku: {izveletais['nosaukums']} ({izveletais['tips']}, {izveletais['zanrs']})"
     )
 
+# Zilganzaļā noformējuma krāsas
+FONA_KRASA = "#e0f2f1"
+POGAS_KRASA = "#00897b"
+AKTIVA_POGA = "#00695c"
+TEKSTA_KRASA = "#004d40"
+
 logs = tk.Tk()
-logs.title("Filmu un spēļu katalogs v1.0")
+logs.title("Filmu un spēļu katalogs v1.1")
 logs.geometry("450x740")
+logs.configure(bg=FONA_KRASA)
 
-tk.Label(logs, text="Mans katalogs").pack()
+tk.Label(logs, text="Mans katalogs", bg=FONA_KRASA, fg=TEKSTA_KRASA).pack()
 
-saraksta_logs = tk.Listbox(logs, width=55, height=10)
+saraksta_logs = tk.Listbox(
+    logs, width=55, height=10,
+    bg="#ffffff", fg=TEKSTA_KRASA,
+    selectbackground=POGAS_KRASA, selectforeground="#ffffff"
+)
 saraksta_logs.pack(pady=5)
 
-tk.Button(logs, text="Dzēst izvēlēto", command=dzest_ierakstu).pack(pady=2)
-tk.Button(logs, text="Atzīmēt kā pabeigtu", command=mainit_statusu).pack(pady=2)
+tk.Button(logs, text="Dzēst izvēlēto", command=dzest_ierakstu, bg=POGAS_KRASA, fg="#ffffff", activebackground=AKTIVA_POGA, activeforeground="#ffffff").pack(pady=2)
+tk.Button(logs, text="Atzīmēt kā pabeigtu", command=mainit_statusu, bg=POGAS_KRASA, fg="#ffffff", activebackground=AKTIVA_POGA, activeforeground="#ffffff").pack(pady=2)
 
 # Meklēšana un filtrēšana
-tk.Label(logs, text="Filtrēt pēc tipa:").pack()
+tk.Label(logs, text="Filtrēt pēc tipa:", bg=FONA_KRASA, fg=TEKSTA_KRASA).pack()
 filtra_tips = tk.StringVar(value="Visi")
-tk.OptionMenu(logs, filtra_tips, "Visi", "Tikai filmas", "Tikai spēles").pack()
+izvelne_filtrs = tk.OptionMenu(logs, filtra_tips, "Visi", "Tikai filmas", "Tikai spēles")
+izvelne_filtrs.config(bg="#b2dfdb", fg=TEKSTA_KRASA, activebackground="#80cbc4", activeforeground=TEKSTA_KRASA)
+izvelne_filtrs.pack()
 
-tk.Label(logs, text="Meklēt pēc nosaukuma vai žanra:").pack()
-ievade_meklesana = tk.Entry(logs)
+tk.Label(logs, text="Meklēt pēc nosaukuma vai žanra:", bg=FONA_KRASA, fg=TEKSTA_KRASA).pack()
+ievade_meklesana = tk.Entry(logs, bg="#ffffff", fg=TEKSTA_KRASA)
 ievade_meklesana.pack()
 
-tk.Button(logs, text="Meklēt / Filtrēt", command=atjaunot_sarakstu).pack(pady=5)
+tk.Button(logs, text="Meklēt / Filtrēt", command=atjaunot_sarakstu, bg=POGAS_KRASA, fg="#ffffff", activebackground=AKTIVA_POGA, activeforeground="#ffffff").pack(pady=5)
 
-tk.Label(logs, text="Nosaukums:").pack()
-ievade_nosaukums = tk.Entry(logs)
+tk.Label(logs, text="Nosaukums:", bg=FONA_KRASA, fg=TEKSTA_KRASA).pack()
+ievade_nosaukums = tk.Entry(logs, bg="#ffffff", fg=TEKSTA_KRASA)
 ievade_nosaukums.pack()
 
 # 3. Atļautās vērtības (OptionMenu B variantam)
-tk.Label(logs, text="Tips (Filma/Spēle):").pack()
+tk.Label(logs, text="Tips (Filma/Spēle):", bg=FONA_KRASA, fg=TEKSTA_KRASA).pack()
 ievade_tips = tk.StringVar(value="Filma")
-tk.OptionMenu(logs, ievade_tips, "Filma", "Spēle").pack()
+izvelne_tips = tk.OptionMenu(logs, ievade_tips, "Filma", "Spēle")
+izvelne_tips.config(bg="#b2dfdb", fg=TEKSTA_KRASA, activebackground="#80cbc4", activeforeground=TEKSTA_KRASA)
+izvelne_tips.pack()
 
-tk.Label(logs, text="Žanrs:").pack()
-ievade_zanrs = tk.Entry(logs)
+tk.Label(logs, text="Žanrs:", bg=FONA_KRASA, fg=TEKSTA_KRASA).pack()
+ievade_zanrs = tk.Entry(logs, bg="#ffffff", fg=TEKSTA_KRASA)
 ievade_zanrs.pack()
 
-tk.Label(logs, text="Vērtējums (0-10):").pack()
-ievade_vertejums = tk.Entry(logs)
+tk.Label(logs, text="Vērtējums (0-10):", bg=FONA_KRASA, fg=TEKSTA_KRASA).pack()
+ievade_vertejums = tk.Entry(logs, bg="#ffffff", fg=TEKSTA_KRASA)
 ievade_vertejums.pack()
 
-tk.Label(logs, text="Statuss (Pabeigts/Plānots):").pack()
+tk.Label(logs, text="Statuss (Pabeigts/Plānots):", bg=FONA_KRASA, fg=TEKSTA_KRASA).pack()
 ievade_statuss = tk.StringVar(value="Pabeigts")
-tk.OptionMenu(logs, ievade_statuss, "Pabeigts", "Plānots", command=mainit_vertejuma_lauku).pack()
+izvelne_statuss = tk.OptionMenu(logs, ievade_statuss, "Pabeigts", "Plānots", command=mainit_vertejuma_lauku)
+izvelne_statuss.config(bg="#b2dfdb", fg=TEKSTA_KRASA, activebackground="#80cbc4", activeforeground=TEKSTA_KRASA)
+izvelne_statuss.pack()
 
-tk.Button(logs, text="Pievienot", command=pievienot_ierakstu).pack(pady=10)
-tk.Button(logs, text="Ko skatīties / spēlēt šovakar?", command=ieteikt_ierakstu).pack(pady=5)
+tk.Button(logs, text="Pievienot", command=pievienot_ierakstu, bg=POGAS_KRASA, fg="#ffffff", activebackground=AKTIVA_POGA, activeforeground="#ffffff").pack(pady=10)
+tk.Button(logs, text="Ko skatīties / spēlēt šovakar?", command=ieteikt_ierakstu, bg=POGAS_KRASA, fg="#ffffff", activebackground=AKTIVA_POGA, activeforeground="#ffffff").pack(pady=5)
 
 atjaunot_sarakstu()
 logs.mainloop()
