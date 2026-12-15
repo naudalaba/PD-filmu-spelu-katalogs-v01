@@ -22,4 +22,7 @@ Vienkārša Python programma filmu un datorspēļu pierakstīšanai un vērtēš
 Darba izstrādē MI rīki izmantoti koda kļūdu novēršanai, ievades datu validācijas loģikas pārbaudei un `README.md` dokumentācijas strukturēšanai.
 
 ## Licence
-Izvēlējos MIT licenci, jo vēlos, lai mans darbs tiek brīvi izmantots, un nepieprasu atsevišķu pateicību par savu veikumu.
+Izvēlējos MIT licenci, jo vēlos, lai mans darbs tiek brīvi izmantots mācībās vai citu darbu izveidē, un nepieprasu atsevišķu pateicību par savu veikumu.
+
+## Datu drošība
+Mana programma īslaicīgi uztur tikai personas ievadīto filmu un spēļu sarakstu. Lietotāja privātums tiek ievērots nekur nesaglabājot ievadītos datus.
