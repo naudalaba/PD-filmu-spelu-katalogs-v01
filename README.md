@@ -9,7 +9,8 @@ Vienkārša Python programma filmu un datorspēļu pierakstīšanai un vērtēš
 ## Uzlabojumi
 1. Pievienot ievades datu pārbaudi (vērtējumi tikai 0–10 robežās un brīdinājums par tukšiem laukiem). GATAVS
 2. Attēlot sarakstā arī žanru un statusu, kā arī pievienot iespēju dzēst izvēlēto ierakstu. GATAVS
-3. Vizuāli noformēt darbu. GATAVS
+4. Ieteikt nejaušu filmu vai spēli. GATAVS
+5. Vizuāli noformēt darbu. GATAVS
 
 ## Kā palaist?
 1. Lejupielādē repozitoriju un atver mapi programmā Visual Studio Code (VSC).
